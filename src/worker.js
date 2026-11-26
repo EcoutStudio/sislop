@@ -8,7 +8,7 @@ const members = ['Henrique Melo','Antônio Anísio','Breno Phernan','Cassio Ledo
 const json = (data, status=200) => Response.json(data, {status, headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export function validate(kind, data, allowedMembers=members) {
  if (!kinds.includes(kind) || !data || typeof data !== 'object' || Array.isArray(data)) throw Error('Registro inválido');
- const allowed = ['title','body','date','location','owner','status','email','phone','notes','amount','direction','published','url','project','priority','category','channel','time','duration','eventType','origin','checklist','stageLeft','stageCenter','stageRight','stageBack','stageAmpLeft','stageAmpRight'];
+ const allowed = ['title','body','date','location','owner','status','email','phone','notes','amount','direction','published','url','ticketUrl','project','priority','category','channel','time','duration','eventType','origin','checklist','stageLeft','stageCenter','stageRight','stageBack','stageAmpLeft','stageAmpRight'];
  for (const key of Object.keys(data)) if (!allowed.includes(key)) throw Error('Campo desconhecido');
  if (typeof data.title !== 'string' || !data.title.trim() || data.title.length > 180) throw Error('Informe um título de até 180 caracteres');
  for (const [key,value] of Object.entries(data)) {
@@ -24,7 +24,10 @@ export function validate(kind, data, allowedMembers=members) {
  if (data.published && data.eventType && data.eventType !== 'Show') throw Error('Sessões internas não podem ser publicadas como shows');
  if (data.owner && !allowedMembers.includes(data.owner)) throw Error('Responsável inválido');
  if (data.date && (!/^\d{4}-\d{2}-\d{2}$/.test(data.date) || !Number.isFinite(Date.parse(data.date)))) throw Error('Data inválida');
- if (data.url) { const u = new URL(data.url); if (u.protocol !== 'https:') throw Error('Use links HTTPS'); }
+ if (data.ticketUrl && kind !== 'shows') throw Error('Ingressos são exclusivos de shows');
+ for (const link of [data.url,data.ticketUrl]) {
+  if (link && new URL(link).protocol !== 'https:') throw Error('Use links HTTPS');
+ }
  if (data.published && !['shows','posts','media'].includes(kind)) throw Error('Este registro é privado');
  if (kind === 'finance' && (!data.amount || !['income','expense'].includes(data.direction))) throw Error('Informe valor e tipo do lançamento');
  if (kind === 'tasks' && !allowedMembers.includes(data.owner)) throw Error('Escolha um responsável');
@@ -38,7 +41,7 @@ async function handle(request,env) {
   if (request.method !== 'GET') return json({error:'Método não permitido'},405);
   const {results} = await env.DB.prepare("SELECT id,kind,data,(SELECT id FROM media_assets a WHERE a.record_id=records.id) AS asset_id FROM records WHERE kind IN ('shows','posts','media') AND json_extract(data,'$.published') = 1 ORDER BY json_extract(data,'$.date') ASC").all();
   // Explicit projection: internal notes, owners and finance never leave the portal.
-  return json(results.map(row=>{const d=JSON.parse(row.data); return {id:row.id,kind:row.kind,title:d.title,date:d.date,location:d.location,url:d.url,body:d.body,category:d.category,time:d.time,duration:d.duration,stageLeft:d.stageLeft,stageCenter:d.stageCenter,stageRight:d.stageRight,stageBack:d.stageBack,stageAmpLeft:d.stageAmpLeft,stageAmpRight:d.stageAmpRight,...artworkFor(row)};}));
+  return json(results.map(row=>{const d=JSON.parse(row.data); return {id:row.id,kind:row.kind,title:d.title,date:d.date,location:d.location,url:d.url,ticketUrl:row.kind==='shows'?d.ticketUrl:undefined,body:d.body,category:d.category,time:d.time,duration:d.duration,stageLeft:d.stageLeft,stageCenter:d.stageCenter,stageRight:d.stageRight,stageBack:d.stageBack,stageAmpLeft:d.stageAmpLeft,stageAmpRight:d.stageAmpRight,...artworkFor(row)};}));
  }
  if (path.startsWith('/api/internal')) {
   const actor=await identity(request,env);

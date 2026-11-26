@@ -78,7 +78,7 @@ function options(values){return values.map(v=>[v,v]);}
 function open(row=null){
  editing=row;$('#fields').replaceChildren();$('#form-error').textContent='';$('#form-title').textContent=row?'Editar '+(kind==='tasks'?'tarefa':'registro'):'Novo '+(kind==='tasks'?'tarefa':'registro');field('title',kind==='contacts'?'Nome':'Título').required=true;
  if(['shows','tasks','finance','posts'].includes(kind))field('date',kind==='tasks'?'Prazo':'Data','date');
- if(kind==='shows'){field('eventType','Tipo de compromisso','text',options(['Show','Gravação','Ensaio','Reunião']));field('time','Horário (Brasília)','time');const duration=field('duration','Duração (minutos)','number');duration.min='1';duration.max='999';field('location','Local');}
+ if(kind==='shows'){field('eventType','Tipo de compromisso','text',options(['Show','Gravação','Ensaio','Reunião']));field('time','Horário (Brasília)','time');const duration=field('duration','Duração (minutos)','number');duration.min='1';duration.max='999';field('location','Local');field('ticketUrl','Link de ingressos (HTTPS)','url');field('body','Descrição pública do show','textarea');}
  if(['shows','tasks','posts'].includes(kind)){field('owner','Responsável','text',[['','Selecione'],...options(members)]).required=kind==='tasks';field('status','Etapa','text',options(kind==='tasks'?taskStages:kind==='posts'?postStages:['Planejado','Confirmado','Realizado','Cancelado']));}
  if(kind!=='contacts'){field('project','Projeto / campanha');}
  if(['tasks','posts'].includes(kind)){field('priority','Prioridade','text',options(['Média','Alta','Baixa']));field('category','Frente de trabalho','text',[['','Selecione'],...options(categories)]);}
