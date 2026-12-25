@@ -138,3 +138,13 @@ Arquivo versionado: `public/assets/sislop-diamantado-share-v1.jpg`. Para atualiz
 Para regenerar o cartão a partir de sua composição editável: `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node scripts/render-share-card.js` nesta máquina. Sem navegador do sistema, instale o Chromium do Playwright e omita essa variável. O HTML da composição fica em `scripts/share-card.html`; a arte não é redesenhada nem recortada.
 
 O Worker redireciona `www.sislop.com.br` e HTTP para `https://sislop.com.br`, preservando caminho e parâmetros. Ambos os nomes precisam continuar conectados como domínios personalizados na Cloudflare, com certificados válidos: o redirecionamento só executa depois que a requisição chega ao Worker. Isso unifica os endereços de compartilhamento; o reconhecimento de texto sem protocolo como link e o cache da prévia continuam sob controle do WhatsApp.
+
+## SISTOM, o afinador
+
+Aplicativo de celular em `https://afinador.sislop.com.br`, para adicionar à tela de início do iPhone. Os arquivos ficam em `public/afinador/` e são servidos pelo mesmo Worker; nesse subdomínio não existem portal nem API. Para desenvolver, abra `/afinador/` no servidor local.
+
+- O microfone é analisado no próprio aparelho (`pitch.js`); nenhum som é gravado ou enviado. O navegador só libera o microfone em HTTPS ou em localhost.
+- Instrumentos e afinações ficam em `tunings.js`, em cifra, da corda mais grave para a mais aguda.
+- Depois de alterar qualquer arquivo do app, rode `node scripts/afinador-versao.js`. Isso atualiza a versão do cache offline; `npm test` falha se for esquecido.
+- O ícone é gerado de `scripts/afinador-icon.svg`.
+- O domínio personalizado `afinador.sislop.com.br` precisa continuar conectado ao Worker `sislop` na Cloudflare.
