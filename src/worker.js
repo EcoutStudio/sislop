@@ -96,6 +96,15 @@ async function handle(request,env) {
  }
  return env.ASSETS.fetch(request);
 }
+const TUNER_HOST='afinador.sislop.com.br';
+// SISTOM, o afinador: só arquivos estáticos. O portal e a API não existem neste subdomínio.
+async function tuner(request,env,url) {
+ if(!['GET','HEAD'].includes(request.method))return json({error:'Método não permitido'},405);
+ if(url.hostname==='sislop.com.br')return Response.redirect(`https://${TUNER_HOST}/`,302);
+ if(url.pathname==='/afinador')return Response.redirect(new URL('/afinador/',url).toString(),302);
+ const path=url.hostname===TUNER_HOST?url.pathname:url.pathname.slice('/afinador'.length);
+ return env.ASSETS.fetch(new Request(new URL('/afinador'+(path==='/'?'/index.html':path),url),request));
+}
 export default {async fetch(request,env) {
  try {
   const url=new URL(request.url);
@@ -103,7 +112,8 @@ export default {async fetch(request,env) {
    url.hostname='sislop.com.br';url.protocol='https:';url.port='';
    return Response.redirect(url.toString(),['GET','HEAD'].includes(request.method)?301:308);
   }
-  const response=await handle(request,env); const headers=new Headers(response.headers);
+  if(url.hostname===TUNER_HOST&&url.protocol==='http:'){url.protocol='https:';url.port='';return Response.redirect(url.toString(),301);}
+  const response=await (url.hostname===TUNER_HOST||/^\/afinador(\/|$)/.test(url.pathname)?tuner(request,env,url):handle(request,env)); const headers=new Headers(response.headers);
   headers.set('X-Content-Type-Options','nosniff'); headers.set('Referrer-Policy','strict-origin-when-cross-origin');
   headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
   return new Response(response.body,{status:response.status,headers});

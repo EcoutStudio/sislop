@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SISTOM · o afinador da SISLOP</title>
+<meta name="description" content="Afinador gratuito da SISLOP para violão, guitarra, baixo, ukulele, cavaquinho e outros instrumentos de corda.">
+<meta name="theme-color" content="#080f17">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SISTOM"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://afinador.sislop.com.br/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Sislop">
+<meta property="og:title" content="SISTOM · o afinador da SISLOP"><meta property="og:description" content="Afine violão, guitarra, baixo, ukulele, cavaquinho e mais, direto no celular.">
+<meta property="og:url" content="https://afinador.sislop.com.br/"><meta property="og:image" content="https://afinador.sislop.com.br/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script></head>
+<body>
+<div class="app" id="app" data-state="start">
+ <header><h1 class="logo">SISTOM<span>.</span></h1><button class="icon-button" id="open-settings" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><path d="M15 4l3 3-3 3-3-3zM9 14l3 3-3 3-3-3z"/></svg></button></header>
+ <button class="tuning" id="open-tunings" type="button"><span><strong id="instrument-name"></strong><small id="tuning-name"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+ <main>
+  <div class="reading"><p class="note" id="note"><span id="note-letter">–</span><sup id="note-accidental"></sup></p><p class="note-detail" id="note-detail"></p></div>
+  <canvas id="meter" aria-hidden="true"></canvas>
+  <p class="advice" id="advice" role="status"></p>
+  <div class="start" id="start"><p id="start-text">Toque uma corda e o SISTOM mostra se ela está grave ou aguda.</p><button class="primary" id="start-button" type="button">Começar a afinar</button><small>O som é analisado no aparelho. Nada é gravado nem enviado.</small></div>
+ </main>
+ <section class="strings-area" aria-label="Cordas"><div class="strings" id="strings"></div>
+  <div class="controls"><button class="toggle" id="auto" type="button" aria-pressed="true">Corda automática</button><button class="toggle" id="listen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span id="listen-label">Ouvir nota</span></button></div></section>
+</div>
+<dialog id="tunings" aria-labelledby="tunings-title"><div class="sheet"><div class="sheet-head"><h2 id="tunings-title">Instrumento</h2><button class="close" type="button" data-close>Pronto</button></div><div id="tuning-list"></div></div></dialog>
+<dialog id="settings" aria-labelledby="settings-title"><div class="sheet"><div class="sheet-head"><h2 id="settings-title">Ajustes</h2><button class="close" type="button" data-close>Pronto</button></div>
+ <div class="setting"><div><strong>Lá de referência</strong><p>O padrão é 440 Hz.</p></div><div class="stepper"><button type="button" id="a4-down" aria-label="Diminuir">−</button><output id="a4"></output><button type="button" id="a4-up" aria-label="Aumentar">+</button></div></div>
+ <button class="row" type="button" id="open-install">Colocar na tela de início</button>
+ <a class="row" href="https://sislop.com.br/" target="_blank" rel="noopener">Site da SISLOP</a></div></dialog>
+<dialog id="install" aria-labelledby="install-title"><div class="sheet"><div class="sheet-head"><h2 id="install-title">Colocar na tela de início</h2><button class="close" type="button" data-close>Fechar</button></div>
+ <img class="install-icon" src="icons/icon-180.png" width="76" height="76" alt="Ícone do SISTOM">
+ <ol id="install-steps"><li>Abra esta página no <b>Safari</b> e toque em <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Se o botão não aparecer, toque antes em <b>•••</b>.</li><li>Escolha <b>Adicionar à Tela de Início</b>. Pode estar mais abaixo na lista.</li><li>Toque em <b>Adicionar</b> e abra o SISTOM pelo ícone.</li></ol>
+ <p>Depois de aberto uma vez, ele funciona sem internet.</p></div></dialog>
+</body></html>
